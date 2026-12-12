@@ -749,6 +749,20 @@ footer .autoria{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 0;margin:2px
  .pageNav button{overflow-wrap:anywhere}
 }
 
+@media screen{
+ .sMain[data-sheet]{padding-block:5px;gap:3px}
+ .sMain[data-sheet] #sSummary :is(th,td){padding-block:2px}
+ .sMain[data-sheet] #sOut,.sMain[data-sheet] #sMomentNote{font-size:12px}
+ .sMain[data-sheet="1"][data-extra] > :is(#sMomentNote,#sOut,.sMore),
+ .sMain[data-sheet="2"] > :is(.sHeading,#sMeanCases,.sTheoryBox,.sLegend,#sPlot){display:none}
+ .sMain[data-sheet="2"] #sSummary{margin-top:auto}
+ .sMain[data-sheet="2"] .sMore{margin-bottom:auto}
+ .sMain[data-sheet="2"]{gap:9px}
+ .sMain[data-sheet] .sLegend{row-gap:2px}
+ .sMain[data-sheet] #sFixControl{min-height:25px;padding-block:3px}
+ .sMain[data-sheet] .sMore{row-gap:3px}
+}
+
 
 </style>
 </head>
@@ -3558,7 +3572,7 @@ function fitScreens(){
   el.after(nav);
   el.classList.add('pagedArea');
   const [prev,info,next]=nav.children;
-  const sheets=el.classList.contains('sMain')?['Modelo','Resultados']:el.classList.contains('sSide')?['Parâmetros','Amostra']:null;
+  const sheets=el.classList.contains('sMain')?['Modelo','Resultados','Leitura']:el.classList.contains('sSide')?['Parâmetros','Amostra']:null;
   let split=false;
   let points=[0],page=0,groups=null,first=null,pending=false;
   function status(){
@@ -3578,7 +3592,9 @@ function fitScreens(){
   function display(i){
    page=Math.max(0,Math.min(points.length-1,i));
    if(split){
-    el.dataset.sheet=String(page);el.scrollTop=0
+    el.dataset.sheet=String(page);el.scrollTop=0;
+    prev.textContent='‹ '+sheets[Math.max(0,page-1)];
+    next.textContent=sheets[Math.min(points.length-1,page+1)]+' ›'
    }else if(groups){
     groups.forEach((row,k)=>row.classList.toggle('offPage',k<points[page]||k>=(points[page+1]??groups.length)));
     el.scrollTop=0
@@ -3617,7 +3633,7 @@ function fitScreens(){
    groups=null;
    const oldPage=split?page:0;
    if(sheets){
-    split=false;delete el.dataset.sheet;
+    split=false;delete el.dataset.sheet;delete el.dataset.extra;
     prev.textContent='‹ Anterior';next.textContent='Próxima ›'
    }
    nav.hidden=true;
@@ -3627,15 +3643,16 @@ function fitScreens(){
    if(!h)return;
    // Manter o gráfico nas duas páginas e exibir a tabela por inteiro.
    if(sheets){
-    const fits=['0','1'].every(k=>{
-     el.dataset.sheet=k;return el.scrollHeight<=el.clientHeight+1
-    });
-    if(fits){
-     split=true;points=[0,1];
-     prev.textContent='‹ '+sheets[0];next.textContent=sheets[1]+' ›';
-     display(oldPage);return
+    for(let n=2;n<=sheets.length;n++){
+     if(n===3)el.dataset.extra='';
+     const pages=Array.from({length:n},(_,i)=>i);
+     if(pages.every(k=>{
+      el.dataset.sheet=String(k);return el.scrollHeight<=el.clientHeight+1
+     })){
+      split=true;points=pages;display(oldPage);return
+     }
     }
-    delete el.dataset.sheet
+    delete el.dataset.extra;delete el.dataset.sheet
    }
    const rows=Array.from(el.children);
    const start=el.getBoundingClientRect().top+el.clientTop-el.scrollTop;

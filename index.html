@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="version" content="1.9.1">
+<meta name="version" content="1.9.2">
 <title>Relações entre distribuições de probabilidade</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22256%22%20height%3D%22256%22%20viewBox%3D%220%200%20128%20128%22%3E%0A%3Cg%20fill%3D%22%2307877e%22%3E%0A%3Crect%20x%3D%2213%22%20y%3D%2285%22%20width%3D%2214%22%20height%3D%2221%22%20rx%3D%224%22/%3E%3Crect%20x%3D%2235%22%20y%3D%2263%22%20width%3D%2214%22%20height%3D%2243%22%20rx%3D%224%22/%3E%3Crect%20x%3D%2257%22%20y%3D%2244%22%20width%3D%2214%22%20height%3D%2262%22%20rx%3D%224%22/%3E%3Crect%20x%3D%2279%22%20y%3D%2263%22%20width%3D%2214%22%20height%3D%2243%22%20rx%3D%224%22/%3E%3Crect%20x%3D%22101%22%20y%3D%2285%22%20width%3D%2214%22%20height%3D%2221%22%20rx%3D%224%22/%3E%0A%3C/g%3E%0A%3Cpath%20d%3D%22M7%2071%20C34%2070%2038%2019%2064%2019%20S94%2070%20121%2071%22%20fill%3D%22none%22%20stroke%3D%22%2313375d%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22/%3E%0A%3Ccircle%20cx%3D%2264%22%20cy%3D%2219%22%20r%3D%228%22%20fill%3D%22%23e68a37%22%20stroke%3D%22white%22%20stroke-width%3D%222%22/%3E%0A%3C/svg%3E">
 <style>
@@ -439,6 +439,269 @@ dt{font-weight:600}dd{margin:0}.modalactions{display:flex;gap:10px;flex-wrap:wra
 .trailHead{font-size:19px;margin:20px 0 2px;color:var(--navy)}#trails .trailHead:first-child{margin-top:0}.sLinks{gap:16px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-height:760px) and (min-width:981px){header .wrap{min-height:58px;padding:7px 0}header h1{font-size:clamp(20px,1.7vw,26px)}.brand>svg{width:40px;height:40px}#sampling{padding-top:8px}.sBar{padding:5px 10px}.sBar h2{display:none}#sTopics{flex:1}#sTopics button{flex:auto}.sGrid{margin-top:8px;gap:10px}.sSide,.sMain{padding:10px 15px;gap:7px}.sTheoryBox{padding:7px 12px}#sRule{font-size:18px}#sPlot{height:clamp(160px,25svh,200px)}#sSummary th,#sSummary td{padding:3px 10px}#sSummary td{font-size:15px}#sStrip{height:82px}.sLastBox{padding:6px 0}#sDraws{margin-top:7px}#sOut{margin:0}}
 footer .autoria{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 0;margin:2px 0 0;padding-top:9px;border-top:1px solid var(--line);font-size:13px;color:#52677a}footer .autoria span:first-child{font-weight:650;color:var(--navy)}footer .autoria span+span::before{content:"·";margin:0 9px;color:#9aabb9}@media(max-width:650px){footer .autoria{flex-direction:column}footer .autoria span+span::before{content:none}}@media print{footer .autoria{border:0}}
+/* A janela distribui o espaço entre o cabeçalho, o painel ativo e o rodapé. */
+.paneTabs,.pageNav,#aboutScreen{display:none}
+@media screen{
+ body{height:100vh;height:100dvh;display:flex;flex-direction:column;--space:clamp(5px,1.05vh,13px)}
+ body>.wrap{margin:0 auto}
+ header,footer,#walkBack,#walkOnMap{flex:none}
+ #atlas,#walk,#lab,#sampling{min-height:0;flex:1 1 0;padding-top:var(--space)}
+ #walk,#sampling,#atlas>.panel,#walkPicker,#walkPaper,.fitFrame{display:flex;flex-direction:column;min-height:0;min-width:0}
+ header .wrap{min-height:0;gap:8px;padding:var(--space) 0;flex-wrap:nowrap}
+ header .brand{gap:8px;min-width:0}
+ header .brand>svg{width:clamp(32px,5vh,46px);height:auto}
+ header .brand h1{font-size:clamp(19px,1.73vw,29px);text-wrap:balance}
+ #views{width:auto;order:0;margin:0 0 0 auto}
+ #views button{min-height:30px;flex:auto}
+ .actions{flex:none;gap:6px}
+ footer.wrap{padding:6px 0;gap:5px 14px;flex-wrap:nowrap;font-size:12.5px}
+ footer #total{flex:1;line-height:1.3;text-wrap:balance}
+ footer .row{order:1;gap:6px 13px;flex-wrap:wrap;justify-content:flex-end;max-width:42%}
+ footer .autoria{margin:0 auto;padding:0;border:0;font-size:12px;flex-basis:auto;justify-content:center;line-height:1.35;max-width:44%}
+ footer button{min-height:24px}
+ #walkBack,#walkOnMap{margin:4px auto 0;padding:4px 10px}
+ #walkBack:not([hidden])+main{padding-top:4px}
+ .btn,.square,.select,header #profilesBtn{min-height:33px;padding:5px 9px}
+ .square{width:33px;padding:0}
+ .switch{padding:3px}
+ .switch button{padding:6px 10px}
+ /* O mapa se ajusta à área útil, inclusive com a ficha lateral aberta. */
+ #atlas>.panel{height:100%}
+ .atlasTop,.atlasBottom{flex:none;gap:5px 12px;padding:var(--space) 13px}
+ #atlasLayout{flex:1 1 0;min-height:0;display:flex;position:relative}
+ .canvasWrap{min-height:0}
+ #atlasScroll,#atlasSide{height:100%;min-height:0}
+ #atlasScroll{scrollbar-width:none}
+ #atlasOps,#walkList,#walkStory,#results{flex:1 1 0;min-height:0;max-height:none}
+ .atlasHead{padding:8px 13px;flex:none}
+ #atlasTitle{font-size:22px;margin:4px 0}
+ #atlasLegend{row-gap:3px}
+ .walkBar,.sBar,.toolbar,.walkHeading{flex:none}
+ .walkBar{padding:7px 13px;gap:9px}
+ .walkBar label{gap:3px}
+ .walkBar select,#walkSwap,.walkBar label[for=walkExample] select{height:33px;padding-block:4px}
+ .walkGrid,.sGrid{flex:1 1 0;min-height:0;align-items:stretch;margin-top:var(--space)}
+ .walkGrid,.sGrid,#lab{grid-template-rows:minmax(0,1fr);gap:clamp(7px,1vw,16px)}
+ .walkHeading,#walkPicker .walkHeading{min-height:0;padding:7px 14px;gap:5px}
+ .walkHeading h2{font-size:21px}
+ #walkList{display:block;padding:5px}
+ #walkList .walkPick{width:100%;padding:7px 10px;overflow-wrap:anywhere}
+ #walkStory{padding:11px 15px}
+ .stop{padding:6px 10px}
+ .leg{padding-top:10px;padding-bottom:11px}
+ .leg .num{top:10px}
+ .leg p,.leg summary{margin-top:4px}
+ .walkNote{margin:7px 0}
+ #lab{grid-template-columns:minmax(0,1.24fr) minmax(425px,1fr)}
+ #left,#catalog,#network{min-height:0}
+ .toolbar{padding:var(--space) 12px}
+ #network{padding:5px;gap:4px}
+ #network>svg{min-height:0;max-height:100%;height:0;flex:1 1 0}
+ #mapnav{flex:none}
+ #catalog{padding:9px 12px;gap:6px}
+ #results .relbtn{padding:8px}
+ #legend{flex:none;gap:5px 11px;padding:var(--space) 6px}
+ #detail,.sSide,.sMain{flex:1 1 0;min-height:0;padding:clamp(8px,1.55vh,19px) clamp(10px,1.2vw,23px)}
+ #detail>*,.sSide>*,.sMain>*{flex-shrink:0;min-width:0}
+ #pair,#pair.multi{font-size:clamp(21px,3.6vh,30px);margin:6px 0}
+ #opbox{margin:1px 0 5px}
+ #op{padding:5px}
+ #question{line-height:1.28}
+ #rule{margin:var(--space) 0;padding:6px 8px;line-height:1.22;overflow-wrap:anywhere}
+ #chart{display:flex;flex-direction:column;flex:1 0 153px;min-height:153px;margin:0}
+ #chart>svg{flex:1 1 0;height:0;min-height:116px}
+ .chartkey{gap:4px 12px}
+ #readout{padding:3px 0;line-height:1.28}
+ #params{padding:4px 0 6px;gap:5px 14px}
+ #params input[type=range],#sampling input[type=range]{margin-top:3px}
+ .detailfoot{padding-top:6px;gap:5px 8px}
+ .detailfoot .btn,.sMore .btn{font-size:14px}
+ #backmap{display:none!important}
+ .sBar{padding:4px 8px}
+ .sBar h2{display:none}
+ #sTopics{flex:1 0 100%}
+ #sTopics button{flex:auto}
+ #sTopics button,#sModes button{min-height:29px;padding:5px 8px}
+ .sGrid{grid-template-columns:minmax(330px,31%) minmax(0,1fr)}
+ .sMain,.sSide{display:flex;flex-direction:column;gap:clamp(5px,1vh,11px)}
+ .sSide h2,.sHeading h2{font-size:clamp(21px,3vh,27px);line-height:1.1}
+ .sSide .tiny,#sOut,#sMomentNote{margin:0;line-height:1.24}
+ #sPop,#sPairChoice{padding:6px 8px}
+ #sPairParams,#sMatched,#sParameters{gap:6px 11px}
+ #sPairParams b,#sMatched b{padding-bottom:2px}
+ #sLast{margin:0 0 3px;font-size:14px}
+ .sLastBox{padding:6px 0;margin:auto 0 0;border-block:1px solid var(--line)}
+ #sStrip{height:clamp(68px,11vh,112px)}
+ .sRun{display:block}
+ #sDraws{margin-top:6px;max-width:none}
+ #sDraws .btn{min-height:32px;padding:5px 2px}
+ .sHeading,.sLegend,.sLinks,.sMore{gap:4px 10px}
+ #sMeanCases button{padding:4px 3px;gap:2px}
+ .sTheoryBox{padding:6px 10px;line-height:1.26}
+ #sRule{font-size:clamp(17px,2.4vh,21px);line-height:1.23}
+ #sRead{margin-top:2px}
+ #sFixControl,#sCompareControl,#sTclControl{padding:5px 7px}
+ #sPlot{flex:1 0 144px;margin:0;height:0;min-height:144px}
+ #sSummary th,#sSummary td{padding:clamp(3px,.55vh,6px) 8px}
+ #sOut:empty,#sCaption:empty{display:none}
+ #dialog[open]{display:flex;flex-direction:column;max-height:93vh;max-height:93dvh;overflow:hidden}
+ #dialog .bar{flex:none;padding:11px 17px}
+ #dialog #body{min-height:0;flex:0 1 auto;overflow-wrap:anywhere}
+ #dialog #body>p,#body .propRows dd{overflow-wrap:anywhere}
+ .pagedArea{overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+ .pagedArea::-webkit-scrollbar,#atlasScroll::-webkit-scrollbar{display:none}
+ .pageNav{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;border-top:1px solid var(--line);background:#f6f9fb;color:var(--navy);font-size:13px;padding:4px;line-height:1.2}
+ .pageNav button{background:white;border:1px solid #ccdae4;padding:5px 9px;border-radius:7px;min-height:28px}
+ .pageNav button:hover:not(:disabled){color:#005e55;border-color:var(--teal)}
+ .pageNav span{min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
+ .fitFrame>.pageNav{border:0;background:transparent;padding-bottom:0}
+ .offPage{display:none!important}
+ .paneTabs{gap:3px;padding:2px;border:1px solid var(--line);background:#e7eef4;border-radius:9px;flex:none}
+ .paneTabs button{flex:1;min-height:28px;font-size:13px}
+ .paneTabs [aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 4px #23476121}
+}
+
+@media screen and (max-width:1430px){
+ header #profilesBtn span,header #help span,#views .icon{display:none}
+ header #profilesBtn,header #help{width:34px;padding:4px}
+}
+@media screen and (max-width:1170px){
+ .wrap,#atlas{max-width:none;width:97%}
+ .actions{gap:4px}
+ header .brand h1{font-size:19px}
+ #views button{font-size:12.5px;padding:5px 7px}
+ footer .autoria{max-width:32%}
+ .detailfoot .btn,.sMore .btn,.sLinks button{font-size:13px}
+ #sTopics button{padding:5px 6px}
+}
+@media screen and (max-height:760px){
+ header .wrap{padding:4px 0}
+ footer.wrap{padding:4px 0}
+ .atlasTop,.atlasBottom{padding-block:5px}
+ #detail,.sMain,.sSide{padding:8px 12px}
+ #rule{margin:5px 0;font-size:17px;padding:5px 6px}
+ #question{font-size:14px}
+ #readout{font-size:13px}
+ #params label{font-size:13px}
+ .sMain,.sSide{gap:5px}
+ #sampling .sSide .tiny,#sMomentNote,#sOut{font-size:12px}
+ #sRead{font-size:13px}
+ #sPop,#sPairChoice{padding:5px 8px}
+ #sPairParams,#sMatched,#sParameters{row-gap:4px;font-size:13px}
+ #sWelchTools{gap:4px}
+ #sWelchTools .link{font-size:12.5px}
+ #sampling label .spread output,#params output{padding:1px 5px;font-size:13px}
+ #sampling input[type=range],#params input[type=range]{margin-top:2px;height:15px}
+ .sLastBox{padding:4px 0}
+ .sLastBox h3,#sLast,#sParent,#sCount{font-size:14px}
+ #sDraws{margin-top:4px}
+ #sDraws .btn{min-height:29px}
+ #sStrip{height:clamp(60px,10vh,76px)}
+ #sSummary th,#sSummary td{padding:3px 6px}
+ .sMore .btn,.detailfoot .btn{min-height:30px;padding:4px 7px}
+}
+@media screen and (max-width:980px){
+ header .wrap{flex-wrap:wrap;gap:4px 7px;padding:4px 0}
+ #views{order:3;width:100%;margin:0}
+ #views button{flex:1}
+ #aboutScreen{display:inline-flex}
+ footer.wrap{font-size:12px;padding:3px 0;flex-wrap:wrap;gap:3px 9px;justify-content:center}
+ footer .row{max-width:100%;justify-content:center}
+ footer #total,footer .autoria{display:none}
+ #atlasSide{position:absolute;inset:0;z-index:1;background:white;width:100%}
+ #atlasLegend{gap:4px 10px}
+ .atlasBottom{gap:5px;padding:6px}
+ .atlasTop{padding:5px 8px;gap:4px 7px}
+ #walk>.paneTabs,#sampling>.paneTabs,#lab>.paneTabs{display:flex}
+ #walk>.paneTabs,#sampling>.paneTabs{margin-top:4px}
+ .sGrid,.walkGrid,#lab{grid-template-columns:minmax(0,1fr);margin-top:4px}
+ #lab{grid-template-rows:auto minmax(0,1fr);margin-top:0;gap:4px}
+ #lab[data-pane="0"]>.fitFrame,#lab[data-pane="1"]>#left,
+ #sampling[data-pane="0"] .sGrid>.fitFrame:last-child,#sampling[data-pane="1"] .sGrid>.fitFrame:first-child,
+ #walk[data-pane="0"] #walkPaper,#walk[data-pane="1"] #walkPicker{display:none}
+ .walkBar{padding:5px 8px;gap:5px}
+ .sBar{padding:3px}
+ .sSide,.sMain,#detail{padding:9px 12px}
+ #sTopics button{flex:1 1 auto}
+ .sLastBox{margin:auto 0}
+ .sRun{display:block}
+ .sSide .sRun #sDraws{max-width:none}
+ #sSummary .sProb{display:inline;margin-right:4px}
+ .sLinks,.sMore{gap:5px 9px}
+ #sHeading,.sLegend{gap:5px 10px}
+ #walkOnMap,#walkBack{font-size:12px;gap:5px;flex-wrap:wrap;padding:4px}
+}
+@media screen and (max-width:680px){
+ header .brand h1{font-size:clamp(15px,4.5vw,21px)}
+ header .brand>svg{width:30px}
+ header .brand{gap:5px}
+ #views{display:grid;grid-template-columns:1fr 1fr}
+ #views button{min-height:25px;padding:4px 2px;font-size:12.5px}
+ #sampling,#walk,#lab,#atlas{padding-top:4px}
+ #walkPicker .walkHeading,.walkHeading{padding:5px 9px}
+ #walkActions .row{gap:5px;flex-wrap:wrap}
+ #walkStory{padding:8px}
+ .walkBar label[for=walkExample] select{max-width:none}
+ .walkBar label{gap:2px}
+ #sTopics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ #sTopics button{min-height:24px;padding:4px 1px;font-size:12px;overflow-wrap:anywhere}
+ .sMain,.sSide{padding:8px;gap:5px}
+ #sPopHeading,#sTitle{font-size:20px}
+ #sRule,#rule{font-size:17px}
+ #sRead,#question{font-size:13px}
+ #sSummary .sProb{display:block;margin:0}
+ #sSummary th,#sSummary td{padding:3px 4px}
+ .sLegend,.sMore,.sMore .btn,.sMore .link{font-size:12px}
+ .sHeading,.sMore,.sMore .sLinks{justify-content:center}
+ #walkBack .row,#walkOnMap .row,.detailfoot>.row{flex-wrap:wrap;gap:4px}
+ .sHeading{gap:4px}
+ #detail{padding:8px}
+ .toolbar{gap:4px;padding:6px}
+ .toolbar .switch{flex:none}
+ #choose{max-width:46vw;white-space:normal;overflow-wrap:anywhere}
+ #mapbtn,#listbtn{padding:6px 4px;font-size:12px}
+ #pair,#pair.multi{font-size:21px}
+ #opbox{display:flex;gap:4px}
+ #op{margin:0;font-size:13px}
+ .step{gap:4px}
+ .step .square{width:28px}
+ #kind{font-size:11px;padding:5px}
+ .detailfoot .btn,.detailfoot .link{font-size:12px}
+ #legend{gap:4px 8px}
+ #dialog .bar{padding:7px 10px}
+ #dialog #title{font-size:21px}
+ #dialog #body{padding:10px 13px}
+ #dialog .pageNav{padding-bottom:max(5px,env(safe-area-inset-bottom))}
+ footer .row{gap:5px 10px}
+ footer button{gap:4px}
+}
+@media screen and (max-width:650px){
+ #network{justify-content:flex-start}
+ #mobmap{flex:none}
+ #network .relbtn{overflow-wrap:anywhere}
+}
+@media screen and (max-height:540px){
+ header .brand>svg,header .brand h1,#atlasHint{display:none}
+ header .brand{flex:0}
+ header .wrap{flex-wrap:nowrap}
+ #views{order:0;flex:1;white-space:normal}
+ #views button{font-size:12px;min-height:25px;padding:3px}
+ #views .icon{display:none}
+ .atlasBottom{padding:3px}
+ .sGrid,.walkGrid{margin-top:3px}
+ #walk[data-pane="1"] .walkBar{display:none}
+ #walkList .walkPick{padding:4px}
+}
+@media print{.fitFrame{display:contents}}
+
+@media screen{
+ [hidden]+.pageNav{display:none}
+ #results,#walkList,#atlasOps{scrollbar-width:none}
+ #dialog #body{overflow:auto;scrollbar-width:none}
+ #network.pagedArea{overflow:auto}
+ #atlasLayout:has(#atlasSide:not([hidden])) #atlasScroll{isolation:isolate}
+}
+
 </style>
 </head>
 <body>
@@ -627,7 +890,7 @@ footer .autoria{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 0;margin:2px
 <button class="link" id="travel"></button><button class="onlysmall link" id="backmap">Voltar ao mapa</button></div>
 </section>
 </main>
-<footer class="wrap"><div id="total"></div><div class="row"><button id="labSample" hidden></button><button id="sheet"><i data-icon="file"></i>Ficha da distribuição</button><button id="credits"><i data-icon="info"></i>Origem e referências</button></div><p class="autoria"><span>Prof. Fábio Prates Machado</span><span>Departamento de Estatística · IME-USP</span><span>Apoio: ChatGPT e Claude</span></p></footer>
+<footer class="wrap"><button id="aboutScreen">Sobre</button><div id="total"></div><div class="row"><button id="labSample" hidden></button><button id="sheet"><i data-icon="file"></i>Ficha da distribuição</button><button id="credits"><i data-icon="info"></i>Origem e referências</button></div><p class="autoria"><span>Prof. Fábio Prates Machado</span><span>Departamento de Estatística · IME-USP</span><span>Apoio: ChatGPT e Claude</span></p></footer>
 <dialog id="dialog" aria-labelledby="title"><div class="spread bar"><h2 id="title"></h2><button id="close" class="square" aria-label="Fechar"><i data-icon="x"></i></button></div><div id="body"></div></dialog>
 <script>
 'use strict';
@@ -1005,10 +1268,10 @@ function goto(r,move=false){
  current=r;if(!hasDist(r,center))center=r.from;
  $('center').textContent=names(center);$('choose').setAttribute('aria-label','Distribuição central, '+names(center)+'. Escolher outra');
  showMode(mode);showDetail();syncSampleLink();syncHash();
- if(move&&innerWidth<=980)$('detail').scrollIntoView({block:'start'});
+ if(move)choosePanel('lab',1);
 }
 function focusDist(id,r){
- center=id;mode='map';goto(r||linkSet(id).find(e=>e.from===id&&e.to!==id)||linkSet(id)[0]);if(innerWidth<=980)$('left').scrollIntoView();
+ center=id;mode='map';goto(r||linkSet(id).find(e=>e.from===id&&e.to!==id)||linkSet(id)[0]);choosePanel('lab',0);
 }
 function step(direction){
  let a=series(),i=a.indexOf(current);if(!a.length)return;
@@ -1016,7 +1279,7 @@ function step(direction){
  if(mode==='list')$('results').querySelector('.sel')?.scrollIntoView({block:'nearest'})
 }
 function showDetail(){
- const r=current;roll=0;
+ const r=current;roll=0;$('detail').scrollTop=0;
  $('kind').className='tag'+(r.limit?' lim':'');$('kind').innerHTML=arrow(r.limit)+r.type;
  $('pair').classList.toggle('multi',!!r.also||titlePair(r).length>32);
  const ops=samePair(r);
@@ -1188,7 +1451,7 @@ function modal(title,html,reference=false){
  $('dialog').classList.toggle('reference',reference);
  $('title').textContent=title;$('body').innerHTML=html;
  if(!$('dialog').open)$('dialog').showModal();
- $('dialog').scrollTop=0;
+ $('body').scrollTop=0;
 }
 function dismiss(){$('dialog').close()}
 function sheet(id){
@@ -1228,7 +1491,7 @@ $('choose').onclick=pick;$('sheet').onclick=()=>sheet(center);$('explain').oncli
 $('filter').innerHTML='<option value="">Todos os tipos</option>'+[...new Set(R.map(r=>r.type))].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(x=>`<option>${x}</option>`).join('');
 $('query').oninput=$('filter').onchange=()=>{renderList();$('results').scrollTop=0};
 $('mapbtn').onclick=()=>showMode('map');$('listbtn').onclick=()=>showMode('list');
-$('backmap').onclick=()=>{$('left').scrollIntoView()};
+$('backmap').onclick=()=>choosePanel('lab',0);
 $('close').onclick=dismiss;
 $('dialog').onclick=e=>{if(e.target===$('dialog')){let b=$('dialog').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dismiss()}};
 $('body').onclick=e=>{
@@ -1236,7 +1499,7 @@ $('body').onclick=e=>{
  let {focus,route,sheet:id,sample}=x.dataset;profileAction(x.dataset);
  if(sample){const [i,j]=sample.split('-').map(Number);sampleLab.show(sampleTours[i][2][j][1]);return}
  if(focus){dismiss();showLab();focusDist(focus)}
- if(route){dismiss();showLab();focusDist(find(route).from,find(route));if(innerWidth<=980)$('detail').scrollIntoView()}
+ if(route){dismiss();showLab();focusDist(find(route).from,find(route));choosePanel('lab',1)}
  if(id)sheet(id);
 };
 $('left').addEventListener('click',e=>{
@@ -1420,7 +1683,7 @@ function scaleWorld(point=null){
  if(!world.open||w<1||h<1)return;
  const fit=min((w-6)/atlasW,(h-6)/atlasH);
  if(world.first){
-  if(w<740)world.zoom=min(4,max(1,round(.76/fit*10)/10));
+  world.zoom=1;
   world.first=false;
  }
  world.scale=fit*world.zoom;
@@ -1454,7 +1717,7 @@ function setWorld(id='',wire='',key=false,bring=false){
   if(side.hidden)$('atlasFind').focus({preventScroll:true});
   else $('atlasTitle').focus({preventScroll:true})
  }
- if(bring&&innerWidth<=980&&!side.hidden)side.scrollIntoView({block:'nearest'});
+ if(bring&&innerWidth<=980&&!side.hidden)$('atlasTitle').focus({preventScroll:true});
  syncHash()
 }
 function applyScope(scope='all',highlight=''){
@@ -1488,7 +1751,7 @@ function syncHash(){
 function routeHash(){
  const [kind,a,b,c,d]=decodeURIComponent(location.hash.slice(1)).split('/');
  if(kind==='mapa'){showAtlas();if(a&&D[a])setWorld(a);return true}
- if(kind==='experimento'&&find(a)){const r=find(a);showLab();focusDist(r.from,r);return true}
+ if(kind==='experimento'&&find(a)){const r=find(a);showLab();focusDist(r.from,r);choosePanel('lab',1);return true}
  if(kind==='caminhos'&&D[a]&&D[b]){walkOpen(a,b);return true}
  if(kind==='amostral'&&a){
   const cfg={mode:a};
@@ -1524,8 +1787,7 @@ function showLab(){
 function exploreFromAtlas(r,local=false){
  if(!r)return;
  showLab();focusDist(world.id||r.from,r);
- if(local||innerWidth>980)$('left').scrollIntoView({block:'nearest'});
- else $('detail').scrollIntoView({block:'start'});
+ choosePanel('lab',local?0:1);
  if(!local)$('pair').focus({preventScroll:true});
 }
 $('toAtlas').onclick=()=>{if(!world.open)showAtlas()};
@@ -1642,7 +1904,7 @@ function profileRows(rows){
 }
 function profileModal(title,html){
  modal(title,html,true);
- $('dialog').scrollTop=0
+ $('body').scrollTop=0
 }
 function bookList(query='',category='all'){
  const search=normal(query.trim());
@@ -2152,6 +2414,7 @@ function walkShow(i=0,reroll=false){
  $('walkActions').hidden=false;
  const story=$('walkStory');
  const opened=reroll?Array.from(story.querySelectorAll('details'),d=>d.open):[];
+ if(!reroll)story.scrollTop=0;
  story.innerHTML=walkStory(rows,journey.sample);
  story.querySelectorAll('details').forEach((d,k)=>d.open=!!opened[k]);
  for(let b of $('walkList').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.choice===i);
@@ -2202,7 +2465,7 @@ function walkBanner(where,title){
  box.innerHTML=`<span>${title}</span><span class="row"><button class="link" data-journey="back">${icon('prev',15)}Voltar ao caminho</button><button class="square" aria-label="Fechar faixa do caminho" data-journey="close">${icon('x',16)}</button></span>`;
  box.onclick=e=>{
   const key=e.target.closest('[data-journey]')?.dataset.journey;
-  if(key==='back'){walkGo();$('walkPaper').scrollIntoView({block:'nearest'})}
+  if(key==='back'){walkGo();choosePanel('walk',1)}
   if(key==='close'){box.hidden=true;if(where==='walkOnMap')setWorld()}
  }
 }
@@ -2218,7 +2481,7 @@ function walkExperiment(i){
  const rows=walkCurrent(),s=rows[i];if(!s)return;
  showLab();focusDist(s.from,s.r);
  walkBanner('walkBack','Passo '+(i+1)+' de '+rows.length+' · '+names(s.from)+' → '+names(s.to)+' · Parâmetros independentes do exemplo');
- (innerWidth<=980?$('detail'):$('walkBack')).scrollIntoView({block:'start'});
+ choosePanel('lab',1);
  $('pair').focus({preventScroll:true})
 }
 $('toWalk').onclick=walkGo;
@@ -3043,7 +3306,7 @@ const sampleLab=(()=>{
  function showPlots(){
   if($('sampling').hidden||!lawNow)return;
   const s=state,m=lawNow,ci=interval(s,m);
-  const svg=$('sPlot'),w=max(285,svg.clientWidth||690),h=max(190,svg.clientHeight||258);
+  const svg=$('sPlot'),w=max(285,svg.clientWidth||690),h=max(144,svg.clientHeight||258);
   const result=chart(s,m,ci,w,h);
   $('sampling').style.setProperty('--sbar',m.discrete||m.grouped?'#19897f':'#72c7ba');
   const range='['+num(result.lo,3)+'; '+num(result.hi,3)+']';
@@ -3192,7 +3455,7 @@ const sampleLab=(()=>{
  }
  $('sWhy').onclick=()=>lawNow.matched?matchedWhy():lawNow.pair?pairWhy():modal(lawNow.title,`<p class="sExplain">${lawNow.formula}</p><p>${lawNow.why}</p>${lawNow.tcl?tclHelp():''}${momentsHelp(state)}<h3>Como ler a simulação</h3><p>Em cada repetição, sorteamos n observações independentes da mesma população e calculamos uma estatística. O gráfico reúne um valor por amostra. A curva ou os pontos indicam a lei teórica. Ao mudar de estatística com a mesma população e o mesmo n, as amostras são reaproveitadas.</p><p>O intervalo central descreve valores da estatística em amostras repetidas. Um intervalo de confiança para um parâmetro exige outra construção.</p>`);
  $('sProfile').onclick=()=>sheet(lawNow.ref);
- $('sRelation').onclick=()=>{const r=find(relationOf(state));if(!r)return;showLab();focusDist(r.from,r)};
+ $('sRelation').onclick=()=>{const r=find(relationOf(state));if(!r)return;showLab();focusDist(r.from,r);choosePanel('lab',1)};
  $('toSampling').onclick=open;
  new ResizeObserver(()=>{if(!$('sampling').hidden)showPlots()}).observe($('sPlot'));
  return {state,show,open,render,theory,moments,empirical,interval,quantile,generate,chart,sampleStrip,configure,rank,allowed,topicOf,values,get last(){return last}}
@@ -3201,6 +3464,150 @@ if(vistaInicial.modo==='amostrais')sampleLab.open();
 hashReady=true;
 if(!location.hash||!routeHash())syncHash();
 addEventListener('hashchange',()=>{if(!routeHash())syncHash()});
+
+
+
+/* Nas telas estreitas as duas colunas compartilham o mesmo espaço. */
+function choosePanel(id,index){
+ const section=$(id);
+ if(!section.dataset)return;
+ section.dataset.pane=String(index);
+ section.querySelectorAll('.paneTabs button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+}
+function fitScreens(){
+ function panels(id,before,names,initial){
+  const tabs=document.createElement('div');
+  tabs.className='paneTabs';
+  tabs.setAttribute('role','group');
+  tabs.setAttribute('aria-label','Painel exibido');
+  names.forEach((name,i)=>{
+   const b=document.createElement('button');
+   b.textContent=name;
+   b.onclick=()=>choosePanel(id,i);
+   tabs.append(b)
+  });
+  $(id).querySelector(before).before(tabs);
+  choosePanel(id,initial)
+ }
+ panels('lab','#left',['Relações','Experimento'],1);
+ panels('sampling','.sGrid',['Parâmetros e amostras','Gráfico e resultados'],1);
+ panels('walk','.walkGrid',['Escolher caminho','Passo a passo'],1);
+ $('walkList').addEventListener('click',e=>{if(e.target.closest('[data-choice]'))choosePanel('walk',1)});
+ $('aboutScreen').onclick=()=>modal('Sobre o aplicativo','<p>'+$('total').textContent+'</p><p>'+Array.from(document.querySelectorAll('.autoria span'),s=>s.textContent).join('<br>')+'</p>');
+ for(const el of document.querySelectorAll('.sSide,.sMain,#detail')){
+  const frame=document.createElement('div');
+  frame.className='fitFrame';
+  el.before(frame);frame.append(el)
+ }
+
+ /* As listas são divididas por itens inteiros. Nos textos, preservar algumas
+    linhas de contexto permite ler também um parágrafo maior que o painel. */
+ function paginate(el,label,items=false){
+  const nav=document.createElement('nav');
+  nav.className='pageNav';nav.hidden=true;
+  nav.setAttribute('aria-label',label);
+  nav.innerHTML='<button type="button">‹ Anterior</button><span aria-live="polite"></span><button type="button">Próxima ›</button>';
+  el.after(nav);
+  el.classList.add('pagedArea');
+  const [prev,info,next]=nav.children;
+  let points=[0],page=0,groups=null,first=null,pending=false;
+  function status(){
+   const text=(page+1)+' / '+points.length;
+   if(info.textContent!==text)info.textContent=text;
+   prev.disabled=page===0;
+   next.disabled=page===points.length-1
+  }
+  function sync(){
+   if(nav.hidden||groups)return;
+   const y=el.scrollTop;
+   let i=0;
+   while(i<points.length-1&&y>=(points[i]+points[i+1])/2)i++;
+   page=i;status()
+  }
+  function display(i){
+   page=Math.max(0,Math.min(points.length-1,i));
+   if(groups){
+    groups.forEach((row,k)=>row.classList.toggle('offPage',k<points[page]||k>=(points[page+1]??groups.length)));
+    el.scrollTop=0
+   }else el.scrollTop=points[page];
+   status()
+  }
+  function turn(step){
+   if(!groups){
+    const y=el.scrollTop;
+    let i=step>0?points.findIndex(x=>x>y+1):points.findLastIndex(x=>x<y-1);
+    if(i<0)i=step>0?points.length-1:0;
+    display(i)
+   }else display(page+step)
+  }
+  prev.onclick=()=>turn(-1);next.onclick=()=>turn(1);
+  function keys(e){
+   if(nav.hidden||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('select,input,textarea'))return;
+   if(e.key==='PageDown'||e.key==='PageUp'){
+    e.preventDefault();turn(e.key==='PageDown'?1:-1);
+    if(el.contains(e.target)) (next.disabled?prev:next).focus({preventScroll:true})
+   }
+  }
+  el.addEventListener('keydown',keys);nav.addEventListener('keydown',keys);
+  el.addEventListener('scroll',sync,{passive:true});
+  function layout(){
+   pending=false;
+   if(!el.clientHeight)return;
+   const y=el.scrollTop;
+   let anchor=groups?.[points[page]];
+   if(items){
+    const rows=Array.from(el.children);
+    if(first!==rows[0])anchor=rows.find(r=>r.classList.contains('sel'))||rows[0];
+    first=rows[0];
+    rows.forEach(r=>r.classList.remove('offPage'));
+   }
+   groups=null;
+   nav.hidden=true;
+   if(el.scrollHeight<=el.clientHeight+1){page=0;points=[0];return}
+   nav.hidden=false;
+   const h=el.clientHeight;
+   if(!h)return;
+   const rows=Array.from(el.children);
+   const start=el.getBoundingClientRect().top+el.clientTop-el.scrollTop;
+   const edges=rows.map(r=>r.getBoundingClientRect()).map(r=>[r.top-start,r.bottom-start]);
+   points=[0];
+   if(items&&rows.length&&edges.every(([a,b])=>b-a<h-14)){
+    groups=rows;
+    let top=edges[0][0];
+    edges.forEach(([a,b],i)=>{
+     if(i&&b-top>h-14){points.push(i);top=a}
+    });
+    const pos=rows.indexOf(anchor);
+    display(Math.max(0,points.filter(p=>p<=pos).length-1));
+    return
+   }
+   const last=el.scrollHeight-h;
+   const stride=Math.max(1,h-Math.min(38,Math.floor(h/4)));
+   for(let p=0;p<last;){
+    const target=p+stride;
+    const cut=edges.filter(([a])=>a>p+h*.55&&a<target+12).pop();
+    p=target>=last?last:cut?Math.min(last,Math.round(cut[0])-2):target;
+    if(p<=points[points.length-1])p=Math.min(last,points[points.length-1]+stride);
+    points.push(p)
+   }
+   el.scrollTop=y;sync()
+  }
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(layout)}}
+  new ResizeObserver(schedule).observe(el);
+  new MutationObserver(records=>{
+   if(records.some(r=>!r.target.closest?.('svg')))schedule()
+  }).observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['open','hidden']});
+  el.addEventListener('toggle',schedule,true);
+  schedule()
+ }
+ for(const [selector,label,items] of [
+  ['#walkList','Lista de caminhos',true],['#walkStory','Passos do caminho'],
+  ['#atlasOps','Relações da distribuição'],['#results','Lista de relações',true],
+  ['#network','Mapa local'],['#body','Conteúdo da janela'],['#detail','Experimento'],
+  ['.sSide','Controles da amostra'],['.sMain','Distribuição amostral']
+ ])paginate(document.querySelector(selector),label,items);
+}
+fitScreens();
 
 
 </script></body></html>

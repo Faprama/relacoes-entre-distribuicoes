@@ -3555,7 +3555,7 @@ function fitScreens(){
  panels('sampling','.sGrid',['Parâmetros e amostras','Gráfico e resultados'],1);
  panels('walk','.walkGrid',['Escolher caminho','Passo a passo'],1);
  $('walkList').addEventListener('click',e=>{if(e.target.closest('[data-choice]'))choosePanel('walk',1)});
- $('aboutScreen').onclick=()=>modal('Sobre o aplicativo','<p>'+$('total').textContent+'</p><p>'+Array.from(document.querySelectorAll('.autoria span'),s=>s.textContent).join('<br>')+'</p>');
+ $('aboutScreen').onclick=()=>modal('Sobre o aplicativo','<p>'+document.title+'</p><p>'+Array.from(document.querySelectorAll('.autoria span'),s=>s.textContent).join('<br>')+'</p>');
  for(const el of document.querySelectorAll('.sSide,.sMain,#detail')){
   const frame=document.createElement('div');
   frame.className='fitFrame';

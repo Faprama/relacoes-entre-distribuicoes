@@ -701,6 +701,54 @@ footer .autoria{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 0;margin:2px
  #network.pagedArea{overflow:auto}
  #atlasLayout:has(#atlasSide:not([hidden])) #atlasScroll{isolation:isolate}
 }
+/* Compactar antes de separar controles, gráfico ou resultados. */
+@media screen and (min-width:981px) and (max-height:695px){
+ body:has(#sampling:not([hidden])){--space:4px}
+ #sampling .sGrid{gap:10px}
+ .sMain,.sSide{padding:6px 10px;gap:3px}
+ .sBar{padding:2px 6px}
+ #sPairParams,#sMatched,#sParameters{row-gap:3px}
+ #sWelchTools button{padding:2px 1px}
+ #sSummary th,#sSummary td{padding-block:2px}
+ #sDraws{margin-top:3px}
+ .sTheoryBox{padding:5px 9px}
+ .sLastBox{padding:3px 0}
+ footer.wrap{padding:3px 0}
+}
+@media screen and (min-width:981px) and (max-width:1220px) and (max-height:760px){
+ footer .autoria{max-width:42%;flex-shrink:0}
+ footer .row{max-width:36%;gap:3px 8px}
+ .sHeading,.sLegend,.sLinks,.sMore{gap:3px 6px}
+ .sHeading h2{font-size:20px}
+ #sModes button{font-size:12.5px;padding:5px}
+ .sLegend,#sCompareControl,#sFixControl{font-size:12px}
+ .sLegend span,#sFixControl{gap:4px}
+ .sLegend span:before{width:11px}
+ .sMore .btn,.sMore .link{font-size:12px;gap:4px;padding-inline:3px}
+ .sMore .sLinks .icon{display:none}
+ #sSummary .sProb{display:inline;margin-right:3px}
+}
+@media screen and (max-width:680px){
+ #sStrip{height:clamp(69px,9.5vh,91px)}
+ #sampling :is(#sPairParams,#sMatched,#sParameters){row-gap:4px}
+ #sampling label .spread output{padding:2px 5px}
+ .sLastBox{padding:4px 0}
+ #sDraws{margin-top:4px}
+ .sSide .tiny{font-size:12px}
+ .sMain .sTheoryBox{padding:5px 7px}
+ #sTopics button{font-size:clamp(11px,3vw,12px)}
+}
+@media screen{
+ .sMain[data-sheet="0"]>:is(#sSummary,#sMomentNote,#sOut,.sMore),
+ .sMain[data-sheet="1"]>:is(.sHeading,#sMeanCases,.sTheoryBox),
+ .sSide[data-sheet="0"]>.sLastBox,
+ .sSide[data-sheet="1"]>:not(.sLastBox,.sRun,.spread){display:none}
+ .sSide[data-sheet="0"]>.sRun{margin-top:auto}
+ .sSide[data-sheet="1"]>.sLastBox{margin:auto 0}
+ .sSide[data-sheet="1"] #sStrip{height:112px}
+ .pageNav button{overflow-wrap:anywhere}
+}
+
 
 </style>
 </head>
@@ -3510,6 +3558,8 @@ function fitScreens(){
   el.after(nav);
   el.classList.add('pagedArea');
   const [prev,info,next]=nav.children;
+  const sheets=el.classList.contains('sMain')?['Modelo','Resultados']:el.classList.contains('sSide')?['Parâmetros','Amostra']:null;
+  let split=false;
   let points=[0],page=0,groups=null,first=null,pending=false;
   function status(){
    const text=(page+1)+' / '+points.length;
@@ -3518,22 +3568,25 @@ function fitScreens(){
    next.disabled=page===points.length-1
   }
   function sync(){
-   if(nav.hidden||groups)return;
+   if(nav.hidden||groups||split)return;
    const y=el.scrollTop;
    let i=0;
    while(i<points.length-1&&y>=(points[i]+points[i+1])/2)i++;
-   page=i;status()
+   page=i;status();
+   prev.disabled=y<1;next.disabled=y>=points[points.length-1]-1
   }
   function display(i){
    page=Math.max(0,Math.min(points.length-1,i));
-   if(groups){
+   if(split){
+    el.dataset.sheet=String(page);el.scrollTop=0
+   }else if(groups){
     groups.forEach((row,k)=>row.classList.toggle('offPage',k<points[page]||k>=(points[page+1]??groups.length)));
     el.scrollTop=0
    }else el.scrollTop=points[page];
    status()
   }
   function turn(step){
-   if(!groups){
+   if(!groups&&!split){
     const y=el.scrollTop;
     let i=step>0?points.findIndex(x=>x>y+1):points.findLastIndex(x=>x<y-1);
     if(i<0)i=step>0?points.length-1:0;
@@ -3562,11 +3615,28 @@ function fitScreens(){
     rows.forEach(r=>r.classList.remove('offPage'));
    }
    groups=null;
+   const oldPage=split?page:0;
+   if(sheets){
+    split=false;delete el.dataset.sheet;
+    prev.textContent='‹ Anterior';next.textContent='Próxima ›'
+   }
    nav.hidden=true;
    if(el.scrollHeight<=el.clientHeight+1){page=0;points=[0];return}
    nav.hidden=false;
    const h=el.clientHeight;
    if(!h)return;
+   // Manter o gráfico nas duas páginas e exibir a tabela por inteiro.
+   if(sheets){
+    const fits=['0','1'].every(k=>{
+     el.dataset.sheet=k;return el.scrollHeight<=el.clientHeight+1
+    });
+    if(fits){
+     split=true;points=[0,1];
+     prev.textContent='‹ '+sheets[0];next.textContent=sheets[1]+' ›';
+     display(oldPage);return
+    }
+    delete el.dataset.sheet
+   }
    const rows=Array.from(el.children);
    const start=el.getBoundingClientRect().top+el.clientTop-el.scrollTop;
    const edges=rows.map(r=>r.getBoundingClientRect()).map(r=>[r.top-start,r.bottom-start]);
@@ -3595,6 +3665,9 @@ function fitScreens(){
   function schedule(){if(!pending){pending=true;requestAnimationFrame(layout)}}
   new ResizeObserver(schedule).observe(el);
   new MutationObserver(records=>{
+   if(sheets&&records.some(r=>r.target.id==='sModes'||r.target.id==='sPairChoice')){
+    page=0;el.scrollTop=0
+   }
    if(records.some(r=>!r.target.closest?.('svg')))schedule()
   }).observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['open','hidden']});
   el.addEventListener('toggle',schedule,true);
